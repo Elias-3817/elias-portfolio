@@ -9,7 +9,9 @@ import {
   ShieldAlert,
   CloudSun,
   Database,
-  LayoutDashboard
+  LayoutDashboard,
+  Calendar,
+  MessageCircle
 } from 'lucide-react';
 import './App.css';
 
@@ -23,6 +25,14 @@ function App() {
   // THE GMAIL HACK: This opens Gmail directly in the browser
   const gmailLink =
     "https://mail.google.com/mail/?view=cm&fs=1&to=eliasinsights@proton.me&su=Free%20Financial%20Data%20Audit";
+
+  // Calendly booking link for 30-minute data audit
+  const calendlyLink =
+    "https://calendly.com/eliasinsights-proton/30min";
+
+  // WhatsApp chat link (direct)
+  const whatsappLink =
+    "https://wa.me/254700920641";
 
   const projects = [
     {
@@ -116,16 +126,30 @@ function App() {
           <a href={auditMail} className="btn-primary">
             <BarChart3 size={18} /> Request Free Data Audit
           </a>
+
           {/* Secondary: explicit Gmail compose */}
           <a href={gmailLink} target="_blank" rel="noreferrer" className="btn-secondary">
             <Mail size={18}/> Open in Gmail
           </a>
-          <a href="https://www.linkedin.com/in/elias-gichuru-56a2a3250" target="_blank" rel="noreferrer" className="btn-secondary">
-            <Linkedin size={18}/> LinkedIn
+
+          {/* Calendly booking: 30-minute audit call */}
+          <a href={calendlyLink} target="_blank" rel="noreferrer" className="btn-secondary">
+            <Calendar size={18}/> Book 30-Minute Data Audit
           </a>
-          <a href="https://github.com/Elias-3817" target="_blank" rel="noreferrer" className="btn-secondary">
-            <Github size={18}/> GitHub
-          </a>
+
+          {/* WhatsApp chat - UPDATED TEXT */}
+          <div className="whatsapp-block" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+            <a href={whatsappLink} target="_blank" rel="noreferrer" className="btn-secondary">
+              <MessageCircle size={18}/> Let's connect on WhatsApp
+            </a>
+            
+            <a href="https://www.linkedin.com/in/elias-gichuru-56a2a3250" target="_blank" rel="noreferrer" className="btn-secondary">
+              <Linkedin size={18}/> LinkedIn
+            </a>
+            <a href="https://github.com/Elias-3817" target="_blank" rel="noreferrer" className="btn-secondary">
+              <Github size={18}/> GitHub
+            </a>
+          </div>
         </div>
       </header>
 
@@ -191,10 +215,12 @@ function App() {
         </div>
         <div className="services-cta">
           {/* Primary: universal mailto */}
-          <a href={auditMail} className="btn-primary">
-            <BarChart3 size={18} /> Start With a Free Data Audit
-          </a>
-          <p className="services-note">
+          <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
+            <a href={auditMail} className="btn-primary">
+              <BarChart3 size={18} /> Start With a Free Data Audit
+            </a>
+          </div>
+          <p className="services-note" style={{ textAlign: 'center', fontStyle: 'italic', opacity: 0.7 }}>
             Work includes production BI systems in manufacturing, finance, and insurance contexts, with a focus on African markets.
           </p>
         </div>
@@ -279,8 +305,12 @@ function App() {
       {/* FOOTER */}
       <footer>
         <p>© 2025 Elias Gichuru. Built with React & TypeScript.</p>
-        <div className="footer-links">
-          <a href="mailto:eliasinsights@proton.me">eliasinsights@proton.me</a>
+        <div className="footer-links" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '1rem' }}>
+          <a href="mailto:eliasinsights@proton.me" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>eliasinsights@proton.me</a>
+          {/* Clickable phone number visible in footer */}
+          <a href={whatsappLink} style={{ color: 'var(--accent)', textDecoration: 'underline' }}>
+            WhatsApp: +254 700 920 641
+          </a>
         </div>
       </footer>
     </div>
